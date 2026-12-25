@@ -5,9 +5,9 @@
                  Style="{StaticResource Dialog}" WindowStartupLocation="CenterOwner" Title="Configurações" Icon="Assets/App.ico" Closing="Window_Closing">
     <Grid Margin="12">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="250" />
+            <ColumnDefinition Width="260" />
             <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="370" />
+            <ColumnDefinition Width="380" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -27,7 +27,7 @@
             <CheckBox x:Name="DarkMode" Style="{StaticResource Option}" Margin="0,8,0,0" Content="Modo escuro" Click="Theme_Changed" />
         </StackPanel>
 
-        <Border Grid.Column="1" Width="1" Margin="16,0" Background="{DynamicResource MahApps.Brushes.Gray5}" />
+        <Border Grid.Column="1" Width="1" Margin="16,0" Background="{DynamicResource Frontier.Line}" />
 
         <StackPanel Grid.Column="2">
             <TextBlock Style="{StaticResource Heading}" Text="Outros" />
@@ -35,10 +35,10 @@
             <CheckBox x:Name="DisableWarning" Style="{StaticResource Option}" Content="Desativar a maioria dos avisos de alerta" />
             <CheckBox x:Name="DisableError" Style="{StaticResource Option}" Content="Desativar a maioria dos avisos de erro" />
             <StackPanel Orientation="Horizontal" Margin="0,3">
-                <TextBlock VerticalAlignment="Center" Text="Desistir de verificar atualizações após" />
-                <mah:NumericUpDown x:Name="UpdateTimeout" Width="80" Margin="8,0" Minimum="1" Maximum="60" NumericInputMode="Numbers"
+                <TextBlock Style="{StaticResource Label}" VerticalAlignment="Center" Text="Desistir de verificar atualizações após" />
+                <mah:NumericUpDown x:Name="UpdateTimeout" Margin="8,0" Minimum="1" Maximum="60" NumericInputMode="Numbers"
                                    AutomationProperties.Name="Tempo limite em segundos" />
-                <TextBlock VerticalAlignment="Center" Text="segundos" />
+                <TextBlock Style="{StaticResource Label}" VerticalAlignment="Center" Text="segundos" />
             </StackPanel>
             <CheckBox x:Name="IgnoreBeta" Style="{StaticResource Option}" Content="Ignorar versões beta" />
             <CheckBox x:Name="FollowColor" Style="{StaticResource Option}" Content="Usar a cor de destaque do Windows" Click="Theme_Changed" />
@@ -47,7 +47,7 @@
 
         <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
             <Button Width="96" Content="Redefinir" Click="Reset_Click" />
-            <Button Width="96" Margin="8,0,0,0" Content="Fechar" IsCancel="True" Click="Close_Click" />
+            <Button Width="96" Margin="8,0,0,0" Content="Fechar" Style="{StaticResource Primary}" IsCancel="True" Click="Close_Click" />
         </StackPanel>
     </Grid>
 </mah:MetroWindow>

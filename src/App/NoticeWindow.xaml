@@ -1,0 +1,17 @@
+<Window x:Class="FrontierParser.App.NoticeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="clr-namespace:FrontierParser.App"
+        Width="460" SizeToContent="Height" MaxHeight="640" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" Icon="Assets/App.ico" FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True"
+        Foreground="{DynamicResource Frontier.Text}" MouseLeftButtonDown="Window_MouseLeftButtonDown" SizeChanged="Window_SizeChanged">
+    <Grid>
+        <Path x:Name="Paper" Fill="{DynamicResource Frontier.Notice}" Stroke="{DynamicResource Frontier.LineStrong}" StrokeThickness="1" />
+        <StackPanel Margin="32,46,32,40">
+            <app:DisplayText x:Name="Heading" Size="22" HorizontalAlignment="Center" />
+            <TextBlock x:Name="Message" Margin="0,18,0,20" TextAlignment="Center" TextWrapping="Wrap" LineHeight="19"
+                       Foreground="{DynamicResource Frontier.Text2}" />
+            <StackPanel x:Name="Buttons" Orientation="Horizontal" HorizontalAlignment="Center" />
+        </StackPanel>
+    </Grid>
+</Window>

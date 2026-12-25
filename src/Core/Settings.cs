@@ -14,6 +14,12 @@ namespace FrontierParser.Core
         public static readonly string DefaultPath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Frontier1899Parser", "settings.json");
 
+        // 1: tema "Frontier" (programa 1.1).
+        private const int CurrentFormat = 1;
+
+        /// <summary>Formato do arquivo. Ausente (0) nos gravados pela versão 1.0.</summary>
+        public int Format { get; set; }
+
         // Janela principal
         public bool FirstStart { get; set; } = true;
         public string RedMDirectory { get; set; } = "";
@@ -42,6 +48,7 @@ namespace FrontierParser.Core
 
         public void Save(string path)
         {
+            Format = CurrentFormat;
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             AtomicFile.Write(path, JsonConvert.SerializeObject(this, Formatting.Indented));
         }
@@ -58,6 +65,16 @@ namespace FrontierParser.Core
             Filter.Disabled ??= new HashSet<ChatCategory>();
             Program.UpdateTimeoutSeconds = Clamp(Program.UpdateTimeoutSeconds);
             Program.ColorScheme ??= ProgramSettings.DefaultColorScheme;
+
+            if (Format < 1)
+            {
+                // A 1.0 não tinha o tema "Frontier": passa para as cores padrão uma única vez.
+                var defaults = new ProgramSettings();
+                Program.ColorScheme = defaults.ColorScheme;
+                Program.FollowSystemColor = defaults.FollowSystemColor;
+                Program.FollowSystemMode = defaults.FollowSystemMode;
+            }
+
             return this;
         }
 
@@ -86,7 +103,7 @@ namespace FrontierParser.Core
 
     public sealed class ProgramSettings
     {
-        public const string DefaultColorScheme = "Brown";
+        public const string DefaultColorScheme = "Frontier";
 
         public bool HideDiscord { get; set; }
         public bool HideWebsite { get; set; }
@@ -101,8 +118,8 @@ namespace FrontierParser.Core
         public int UpdateTimeoutSeconds { get; set; } = 4;
         public bool IgnoreBetaVersions { get; set; } = true;
 
-        public bool FollowSystemColor { get; set; } = true;
-        public bool FollowSystemMode { get; set; } = true;
+        public bool FollowSystemColor { get; set; }
+        public bool FollowSystemMode { get; set; }
         public string ColorScheme { get; set; } = DefaultColorScheme;
         public bool DarkMode { get; set; } = true;
     }

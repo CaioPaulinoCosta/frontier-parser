@@ -6,7 +6,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
 using FrontierParser.Core;
 
 namespace FrontierParser.App
@@ -60,7 +59,7 @@ namespace FrontierParser.App
             _chat = chat;
             bool loaded = chat.Length > 0;
             StatusLabel.Text = loaded ? $"Chatlog carregado: {source}" : "Nenhum chatlog carregado";
-            StatusLabel.Foreground = loaded ? Brushes.SeaGreen : Brushes.IndianRed;
+            StatusLabel.SetResourceReference(TextBlock.ForegroundProperty, loaded ? "Frontier.Success" : "Frontier.Danger");
             ApplyFilter();
         }
 

@@ -4,7 +4,7 @@
                  xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
                  Style="{StaticResource Dialog}" WindowStartupLocation="CenterOwner" Title="Backup automático" Icon="Assets/App.ico" Closing="Window_Closing">
     <StackPanel Margin="12" Width="520">
-        <TextBlock Text="Pasta dos backups:" Margin="0,0,0,4" />
+        <TextBlock Style="{StaticResource Label}" Text="Pasta dos backups:" Margin="0,0,0,4" />
         <DockPanel Margin="0,0,0,8">
             <Button DockPanel.Dock="Right" Width="96" Margin="8,0,0,0" Content="Procurar" Click="Browse_Click" />
             <TextBox x:Name="DirectoryBox" IsReadOnly="True" VerticalContentAlignment="Center" />
@@ -14,9 +14,9 @@
         <StackPanel IsEnabled="{Binding IsChecked, ElementName=OnGameClose}">
             <StackPanel Orientation="Horizontal">
                 <CheckBox x:Name="OnInterval" Style="{StaticResource Option}" Content="Salvar também durante o jogo, a cada" />
-                <mah:NumericUpDown x:Name="Interval" Width="90" Margin="8,0" Minimum="1" Maximum="60" NumericInputMode="Numbers"
+                <mah:NumericUpDown x:Name="Interval" Margin="8,0" Minimum="1" Maximum="60" NumericInputMode="Numbers"
                                    IsEnabled="{Binding IsChecked, ElementName=OnInterval}" AutomationProperties.Name="Intervalo em minutos" />
-                <TextBlock VerticalAlignment="Center" Text="minutos" />
+                <TextBlock Style="{StaticResource Label}" VerticalAlignment="Center" Text="minutos" />
             </StackPanel>
             <CheckBox x:Name="RemoveTimestamps" Style="{StaticResource Option}" Content="Remover horários do backup" />
             <CheckBox x:Name="SuppressNotifications" Style="{StaticResource Option}" Content="Não avisar quando o backup der certo" />
@@ -27,7 +27,7 @@
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
             <Button Width="96" Content="Redefinir" Click="Reset_Click" />
-            <Button Width="96" Margin="8,0,0,0" Content="Fechar" IsCancel="True" Click="Close_Click" />
+            <Button Width="96" Margin="8,0,0,0" Content="Fechar" Style="{StaticResource Primary}" IsCancel="True" Click="Close_Click" />
         </StackPanel>
     </StackPanel>
 </mah:MetroWindow>

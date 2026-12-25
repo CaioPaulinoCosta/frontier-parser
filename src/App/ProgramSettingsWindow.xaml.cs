@@ -1,7 +1,5 @@
 using System.ComponentModel;
-using System.Linq;
 using System.Windows;
-using ControlzEx.Theming;
 using FrontierParser.Core;
 
 namespace FrontierParser.App
@@ -65,7 +63,7 @@ namespace FrontierParser.App
             ColorScheme.IsEnabled = !followColor;
             ColorScheme.ItemsSource = followColor
                 ? new[] { SystemScheme }
-                : ThemeManager.Current.Themes.Where(theme => !theme.IsRuntimeGenerated).Select(theme => theme.ColorScheme).Distinct().OrderBy(name => name).ToArray();
+                : Theme.ColorSchemes;
             ColorScheme.SelectedItem = followColor ? SystemScheme : _colorScheme;
             DarkMode.IsEnabled = FollowMode.IsChecked != true;
         }

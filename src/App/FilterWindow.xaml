@@ -2,6 +2,7 @@
                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                  xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+                 xmlns:app="clr-namespace:FrontierParser.App"
                  Style="{StaticResource Dialog}" WindowStartupLocation="CenterOwner" Title="Filtrar chatlog" Icon="Assets/App.ico" Closing="Window_Closing">
     <Grid Margin="12">
         <Grid.ColumnDefinitions>
@@ -33,21 +34,21 @@
             <CheckBox x:Name="RemoveTimestamps" DockPanel.Dock="Bottom" Style="{StaticResource Option}" Content="Remover horários" Click="Option_Click" />
             <StackPanel x:Name="Categories" />
         </DockPanel>
-        <TextBox x:Name="FilteredBox" Grid.Row="2" Grid.Column="1" Margin="12,10,0,10" AcceptsReturn="True" TextWrapping="Wrap"
-                 VerticalContentAlignment="Top" VerticalScrollBarVisibility="Visible" AutomationProperties.Name="Chat filtrado" />
+        <TextBox x:Name="FilteredBox" Grid.Row="2" Grid.Column="1" Margin="12,10,0,10" Style="{StaticResource TextArea}" AutomationProperties.Name="Chat filtrado" />
 
         <Button Grid.Row="3" Content="Salvar como" Click="Save_Click" />
-        <Button Grid.Row="3" Grid.Column="1" Margin="12,0,0,0" Content="Copiar" Click="Copy_Click" />
+        <Button Grid.Row="3" Grid.Column="1" Margin="12,0,0,0" Style="{StaticResource Primary}" Click="Copy_Click">
+            <app:DisplayText Text="Copiar" />
+        </Button>
 
-        <Grid x:Name="WordsPanel" Grid.Column="2" Grid.RowSpan="4" Width="180" Margin="12,0,0,0" Visibility="Collapsed">
+        <Grid x:Name="WordsPanel" Grid.Column="2" Grid.RowSpan="4" Width="200" Margin="12,0,0,0" Visibility="Collapsed">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            <TextBlock TextWrapping="Wrap" Text="Mostrar só linhas com estas palavras ou nomes (um por linha):" />
-            <TextBox x:Name="WordsBox" Grid.Row="1" Margin="0,8,0,10" AcceptsReturn="True" TextWrapping="Wrap"
-                     VerticalContentAlignment="Top" VerticalScrollBarVisibility="Visible" AutomationProperties.Name="Palavras ou nomes" />
+            <TextBlock Style="{StaticResource Label}" TextWrapping="Wrap" Text="Mostrar só linhas com estas palavras ou nomes (um por linha):" />
+            <TextBox x:Name="WordsBox" Grid.Row="1" Margin="0,8,0,10" Style="{StaticResource TextArea}" AutomationProperties.Name="Palavras ou nomes" />
             <Button Grid.Row="2" Content="Filtrar" Click="Filter_Click" />
         </Grid>
     </Grid>

@@ -31,10 +31,13 @@ O executável único fica em `src/App/bin/Release/net48/FrontierParser.exe`.
 | `src/Core/LogReader.cs` | Formato das linhas gravadas por `ft_chat/client/chatlog.lua` |
 | `src/Core/ChatFilter.cs` | Tipos de mensagem. Ao mudar o texto de um comando do chat, atualize a regra aqui |
 | `src/Core/Links.cs` | Discord, site, Chatlog Studio e repositório. Endereço vazio oculta o ícone |
+| `src/App/Theme.cs` | Cores da interface, modo claro e cor de destaque |
+| `src/App/Frontier.xaml` | Aparência dos botões, campos, interruptores e janelas |
+| `tools/titulos.py` | Gera os títulos em desenho vetorial. A fonte deles é comercial e não acompanha o projeto |
 | `Directory.Build.props` | Versão do programa |
 
 Para publicar, aumente `Version`, compile em Release e crie uma release com a tag `v` + versão (ex.: `v1.1.0`), anexando o `.exe`.
 
 ## Licença
 
-Código sob a [licença MIT](LICENSE).
+Código sob a [licença MIT](LICENSE). O logo, o ícone, a textura e os títulos desenhados em `src/App/Assets` pertencem aos seus donos e não fazem parte da licença.

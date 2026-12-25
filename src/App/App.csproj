@@ -18,5 +18,8 @@
     <ProjectReference Include="..\Core\Core.csproj" />
     <Resource Include="Assets\Logo.png" />
     <Resource Include="Assets\App.ico" />
+    <Resource Include="Assets\Textura.png" />
+    <Resource Include="Assets\Titulos.txt" />
+    <Resource Include="Assets\Rasgado.txt" />
   </ItemGroup>
 </Project>

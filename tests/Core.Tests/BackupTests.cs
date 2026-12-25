@@ -147,6 +147,27 @@ namespace FrontierParser.Core.Tests
             Assert.Equal(ChatCategory.Ooc, Assert.Single(loaded.Filter.Disabled));
         }
 
+        [Fact]
+        public void SettingsFromVersion10GetTheDefaultThemeOnce()
+        {
+            string path = Path.Combine(_folder.Root, "settings.json");
+            File.WriteAllText(path, "{\"RedMDirectory\":\"X\",\"Program\":{\"FollowSystemColor\":true,\"FollowSystemMode\":true,\"ColorScheme\":\"Brown\",\"HideProject\":true}}");
+
+            Settings settings = Settings.Load(path);
+            Assert.Equal(ProgramSettings.DefaultColorScheme, settings.Program.ColorScheme);
+            Assert.False(settings.Program.FollowSystemColor);
+            Assert.False(settings.Program.FollowSystemMode);
+            Assert.True(settings.Program.HideProject);
+            Assert.Equal("X", settings.RedMDirectory);
+
+            // Depois disso, a escolha do usuário vale.
+            settings.Program.ColorScheme = "Blue";
+            settings.Program.FollowSystemColor = true;
+            settings.Save(path);
+            Assert.Equal("Blue", Settings.Load(path).Program.ColorScheme);
+            Assert.True(Settings.Load(path).Program.FollowSystemColor);
+        }
+
         [Theory]
         [InlineData("{ quebrado")]
         [InlineData("")]

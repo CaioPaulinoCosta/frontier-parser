@@ -2,14 +2,19 @@
                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                  xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+                 xmlns:app="clr-namespace:FrontierParser.App"
+                 Style="{StaticResource FrontierWindow}"
                  Title="Frontier 1899 Chat Log Assistant" Icon="Assets/App.ico"
-                 Width="760" Height="360" MinWidth="700" MinHeight="340"
+                 Width="760" Height="370" MinWidth="700" MinHeight="350"
                  WindowStartupLocation="CenterScreen"
-                 TitleCharacterCasing="Normal" ShowIconOnTitleBar="False"
-                 GlowBrush="{DynamicResource MahApps.Brushes.Accent}"
                  Closing="Window_Closing">
+    <mah:MetroWindow.TitleTemplate>
+        <DataTemplate>
+            <app:DisplayText Text="Chat Log Assistant" VerticalAlignment="Center" Margin="12,0,0,0" Foreground="{DynamicResource Frontier.Text2}" />
+        </DataTemplate>
+    </mah:MetroWindow.TitleTemplate>
     <mah:MetroWindow.RightWindowCommands>
-        <mah:WindowCommands>
+        <mah:WindowCommands ShowSeparators="False">
             <Button x:Name="SettingsButton" Style="{StaticResource TitleBarButton}" Content="&#xE713;" ToolTip="Configurações" Click="Settings_Click" />
             <Button x:Name="ProjectButton" Style="{StaticResource TitleBarButton}" Content="&#xE943;" ToolTip="Página do projeto" Click="Link_Click" />
             <Button x:Name="ReleasesButton" Style="{StaticResource TitleBarButton}" Content="&#xE896;" ToolTip="Versões para baixar" Click="Link_Click" />
@@ -20,7 +25,7 @@
     </mah:MetroWindow.RightWindowCommands>
 
     <DockPanel>
-        <Menu DockPanel.Dock="Top">
+        <Menu DockPanel.Dock="Top" Margin="4,4,4,0">
             <MenuItem x:Name="UpdateMenu" Header="Verificar atualizações" Click="CheckUpdates_Click" />
             <MenuItem Header="Backup automático" Click="Backup_Click" />
             <MenuItem Header="Filtrar chatlog" Click="Filter_Click" />
@@ -36,10 +41,10 @@
 
             <DockPanel LastChildFill="True">
                 <StackPanel DockPanel.Dock="Bottom">
-                    <TextBlock x:Name="BackupLabel" Margin="0,0,0,6" />
+                    <TextBlock x:Name="BackupLabel" Style="{StaticResource Note}" Margin="0,0,0,6" />
                     <StackPanel Orientation="Horizontal">
                         <CheckBox x:Name="AutoUpdate" Style="{StaticResource Option}" Content="Verificar atualizações ao abrir" Click="Option_Click" />
-                        <mah:ProgressRing x:Name="UpdateProgress" Width="16" Height="16" MinWidth="16" MinHeight="16" Margin="8,0,0,0" IsActive="False" />
+                        <mah:ProgressRing x:Name="UpdateProgress" Width="16" Height="16" MinWidth="16" MinHeight="16" Margin="8,0,0,0" IsActive="False" Foreground="{DynamicResource Frontier.Accent}" />
                     </StackPanel>
                     <CheckBox x:Name="RemoveTimestamps" Style="{StaticResource Option}" Content="Remover horários" Click="RemoveTimestamps_Click" />
                     <CheckBox x:Name="LivePreview" Style="{StaticResource Option}" Content="Prévia ao vivo" Click="LivePreview_Click"
@@ -58,8 +63,8 @@
                 </Grid.RowDefinitions>
 
                 <DockPanel Margin="0,0,0,4">
-                    <TextBlock x:Name="VersionLabel" DockPanel.Dock="Right" />
-                    <TextBlock Text="Diretório do RedM:" />
+                    <TextBlock x:Name="VersionLabel" Style="{StaticResource Note}" DockPanel.Dock="Right" />
+                    <TextBlock Style="{StaticResource Label}" Text="Diretório do RedM:" />
                 </DockPanel>
 
                 <DockPanel Grid.Row="1" Margin="0,0,0,8">
@@ -67,13 +72,12 @@
                     <TextBox x:Name="DirectoryBox" IsReadOnly="True" VerticalContentAlignment="Center" PreviewMouseLeftButtonUp="Directory_Click" />
                 </DockPanel>
 
-                <TextBox x:Name="ChatBox" Grid.Row="2" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"
-                         VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled" TextChanged="Chat_TextChanged"
+                <TextBox x:Name="ChatBox" Grid.Row="2" Style="{StaticResource TextArea}" TextChanged="Chat_TextChanged"
                          AutomationProperties.Name="Chat" />
 
                 <Grid Grid.Row="3" Margin="0,6">
-                    <TextBlock x:Name="SessionLabel" />
-                    <TextBlock x:Name="CounterLabel" HorizontalAlignment="Right" />
+                    <TextBlock x:Name="SessionLabel" Style="{StaticResource Note}" />
+                    <TextBlock x:Name="CounterLabel" Style="{StaticResource Note}" HorizontalAlignment="Right" />
                 </Grid>
 
                 <Grid Grid.Row="4">
@@ -86,7 +90,9 @@
                     </Grid.ColumnDefinitions>
                     <Button x:Name="ReadButton" Content="Ler chat" Click="Read_Click" />
                     <Button Grid.Column="2" Content="Salvar como" Click="Save_Click" />
-                    <Button Grid.Column="4" Content="Copiar" Click="Copy_Click" />
+                    <Button Grid.Column="4" Style="{StaticResource Primary}" Click="Copy_Click">
+                        <app:DisplayText Text="Copiar" />
+                    </Button>
                 </Grid>
             </Grid>
         </Grid>

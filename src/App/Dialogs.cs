@@ -4,6 +4,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows;
+using MahApps.Metro.Controls;
 using Microsoft.Win32;
 using FrontierParser.Core;
 using WinForms = System.Windows.Forms;
@@ -34,9 +35,24 @@ namespace FrontierParser.App
         public static MessageBoxResult Show(string text, MessageBoxButton buttons, MessageBoxImage image)
         {
             Window? owner = Application.Current.Windows.OfType<Window>().LastOrDefault(window => window.IsVisible && window.IsActive);
-            return owner == null
-                ? MessageBox.Show(text, App.Title, buttons, image)
-                : MessageBox.Show(owner, text, App.Title, buttons, image);
+            var notice = new NoticeWindow(text, buttons, image)
+            {
+                Owner = owner,
+                ShowInTaskbar = owner == null,
+                WindowStartupLocation = owner == null ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner
+            };
+
+            // Escurece a janela de trás, para o aviso se destacar.
+            var behind = owner as MetroWindow;
+            behind?.ShowOverlay();
+            try
+            {
+                return notice.Ask();
+            }
+            finally
+            {
+                behind?.HideOverlay();
+            }
         }
 
         public static string? PickFolder(string description, string current)
