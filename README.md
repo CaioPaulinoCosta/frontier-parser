@@ -34,3 +34,7 @@ O executável único fica em `src/App/bin/Release/net48/FrontierParser.exe`.
 | `Directory.Build.props` | Versão do programa |
 
 Para publicar, aumente `Version`, compile em Release e crie uma release com a tag `v` + versão (ex.: `v1.1.0`), anexando o `.exe`.
+
+## Licença
+
+Código sob a [licença MIT](LICENSE).
